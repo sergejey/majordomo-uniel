@@ -104,6 +104,9 @@
     $value=$v;
     $title=$v;
    }
+   if ($value=='automation') $title=$this->t('UNIEL_TYPE_AUTOMATION', 'Automation');
+   elseif ($value=='light') $title=$this->t('UNIEL_TYPE_LIGHT', 'Light controller');
+   elseif ($value=='dimmer') $title=$this->t('UNIEL_TYPE_DIMMER', 'Dimmer controller');
    $out['TYPE_OPTIONS'][]=array('VALUE'=>$value, 'TITLE'=>$title);
    $type_opt[$value]=$title;
   }

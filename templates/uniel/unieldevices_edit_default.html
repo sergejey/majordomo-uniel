@@ -2,10 +2,10 @@
 <!-- Table 'unieldevices' edit -->
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 [#if OK#]
-<div class="alert alert-success">Data has been saved</div>
+<div class="alert alert-success"><#LANG_DATA_SAVED#></div>
 [#endif OK#]
 [#if ERR#]
-<div class="alert alert-error">Please fill out all required fields</div>
+<div class="alert alert-error"><#LANG_FILLOUT_REQURED#></div>
 [#endif ERR#]
 <fieldset>
 [#if ID=""#]
@@ -27,7 +27,7 @@
  </label>
 <div class="col-lg-4">
  <select name="type" class="form-control">
-  <option value="">select
+  <option value=""><#LANG_SELECT#>
   [#begin TYPE_OPTIONS#]<option value="[#VALUE#]"[#if SELECTED#] selected[#endif#]>[#TITLE#]
   [#end TYPE_OPTIONS#]
  </select>
@@ -36,7 +36,7 @@
 <!-- CONNECTION_TYPE (int) -->
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_CONNECTION_TYPE#] style="color:red;font-weight:bold"[#endif#]>
- CONNECTION_TYPE:
+ <#LANG_UNIEL_CONNECTION_TYPE#>:
  </label>
  <div class="col-lg-4">
  <select name="connection_type" class="form-control">
@@ -68,7 +68,7 @@
 <!-- ADDRESS (int) -->
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_ADDRESS#] style="color:red;font-weight:bold"[#endif#]>
- RS485 address:
+ <#LANG_UNIEL_RS485_ADDRESS#>:
  </label>
  <div class="col-lg-4"><input type="text" class="form-control" name="address" value="[#ADDRESS#]" ></div>
 </div>
@@ -82,9 +82,9 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">

@@ -22,11 +22,11 @@ $ctl = new control_modules();
    $device=SQLSelectOne("SELECT ID FROM unieldevices WHERE UPDATE_PERIOD>0");
    if (!$device['ID']) {
     $db->Disconnect();
-    echo "No devices to auto-update. Exit.";
+    echo $unl->t('UNIEL_LOG_NO_DEVICES', 'No devices to auto-update. Exit.');
     exit;
    }
 
-echo date("H:i:s") . " running " . basename(__FILE__) . "\n";
+echo date("H:i:s") . ' ' . sprintf($unl->t('UNIEL_LOG_RUNNING', 'running %s'), basename(__FILE__)) . "\n";
 
 while(1) 
 {
@@ -44,5 +44,5 @@ while(1)
    sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($unl->t('UNIEL_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
 

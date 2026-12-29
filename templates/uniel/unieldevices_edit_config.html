@@ -1,26 +1,26 @@
 [#if RESULT!=""#]
-<legend>Command result</legend>
+<legend><#LANG_UNIEL_COMMAND_RESULT#></legend>
 <p>[#RESULT#]</p>
 [#endif#]
 
 &nbsp;
-<legend>Custom command</legend>
+<legend><#LANG_UNIEL_CUSTOM_COMMAND#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 
 
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Send command:
+ <#LANG_UNIEL_SEND_COMMAND#>:
  </label>
  <div class="col-lg-3">
   <input type="text" name="command" value="[#COMMAND#]" class="form-control">
-  (ex: FF FF 05 01 00 0A 00 10)
+  (<#LANG_UNIEL_COMMAND_EXAMPLE#>)
  </div>
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SEND#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SEND#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -33,12 +33,12 @@
 </form>
 
 [#if TYPE=="light" || TYPE=="dimmer"#]
-<legend>Set Low Threshold</legend>
+<legend><#LANG_UNIEL_SET_LOW_THRESHOLD#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Low Threshold:
+ <#LANG_UNIEL_LOW_THRESHOLD#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="threshold" value="[#LOW_THRESHOLD#]" class="form-control">
@@ -46,7 +46,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -58,12 +58,12 @@
 </fieldset>
 </form>
 
-<legend>Set High Threshold</legend>
+<legend><#LANG_UNIEL_SET_HIGH_THRESHOLD#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label">
- High Threshold:
+ <#LANG_UNIEL_HIGH_THRESHOLD#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="threshold" value="[#HIGH_THRESHOLD#]" class="form-control">
@@ -71,7 +71,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -85,13 +85,13 @@
 [#endif TYPE#]
 
 [#if TYPE="automation"#]
-<legend>Set Low Threshold</legend>
+<legend><#LANG_UNIEL_SET_LOW_THRESHOLD#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Output:
+ <#LANG_UNIEL_OUTPUT#>:
  </label>
  <div class="col-lg-1">
   <select name="pin" class="form-control">
@@ -109,7 +109,7 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Low Threshold:
+ <#LANG_UNIEL_LOW_THRESHOLD#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="threshold" value="[#LOW_THRESHOLD#]" class="form-control">
@@ -117,7 +117,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -129,13 +129,13 @@
 </fieldset>
 </form>
 
-<legend>Set High Threshold</legend>
+<legend><#LANG_UNIEL_SET_HIGH_THRESHOLD#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Output:
+ <#LANG_UNIEL_OUTPUT#>:
  </label>
  <div class="col-lg-1">
   <select name="pin" class="form-control">
@@ -153,7 +153,7 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- High Threshold:
+ <#LANG_UNIEL_HIGH_THRESHOLD#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="threshold" value="[#HIGH_THRESHOLD#]" class="form-control">
@@ -161,7 +161,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -175,12 +175,12 @@
 [#endif#]
 
 [#if TYPE="dimmer"#]
-<legend>Set Fading</legend>
+<legend><#LANG_UNIEL_SET_FADING#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Fade:
+ <#LANG_UNIEL_FADE#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="fade" value="[#FADE#]" class="form-control">
@@ -188,7 +188,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -202,12 +202,12 @@
 [#endif TYPE#]
 
 [#if TYPE="light"#]
-<legend>Set Timeout</legend>
+<legend><#LANG_UNIEL_SET_TIMEOUT#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Output:
+ <#LANG_UNIEL_OUTPUT#>:
  </label>
  <div class="col-lg-1">
   <select name="pin" class="form-control">
@@ -225,7 +225,7 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Timeout (0-255):
+ <#LANG_UNIEL_TIMEOUT#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="timeout" value="[#TIMEOUT#]" class="form-control">
@@ -234,7 +234,7 @@
 
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -246,12 +246,12 @@
 </fieldset>
 </form>
 
-<legend>Set Input type</legend>
+<legend><#LANG_UNIEL_SET_INPUT_TYPE#></legend>
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Input:
+ <#LANG_UNIEL_INPUT#>:
  </label>
  <div class="col-lg-1">
   <select name="pin" class="form-control">
@@ -269,19 +269,19 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label">
- Type:
+ <#LANG_TYPE#>:
  </label>
  <div class="col-lg-1">
   <select name="type" class="form-control">
-   <option value="0">SW (button)
-   <option value="255">MS (motion sensor)
+   <option value="0"><#LANG_UNIEL_INPUT_SW#>
+   <option value="255"><#LANG_UNIEL_INPUT_MS#>
   </select>  
  </div>
 </div>
 
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -295,13 +295,13 @@
 
 [#endif TYPE#]
 
-<legend>Address change</legend>
+<legend><#LANG_UNIEL_ADDRESS_CHANGE#></legend>
 
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary">Set address broadcast mode</button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UNIEL_SET_ADDRESS_BROADCAST#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -318,7 +318,7 @@
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Set new address:
+ <#LANG_UNIEL_SET_NEW_ADDRESS#>:
  </label>
  <div class="col-lg-1">
   <input type="text" name="address" value="[#ADDRESS#]" class="form-control">
@@ -326,7 +326,7 @@
 </div>
 <div class="form-group">
         <div class="col-lg-offset-1 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -341,14 +341,14 @@
 <!--#
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 [#if OK#]
-<div class="alert alert-success">Data has been saved</div>
+<div class="alert alert-success"><#LANG_DATA_SAVED#></div>
 [#endif OK#]
 [#if ERR#]
-<div class="alert alert-error">Please fill out all required fields</div>
+<div class="alert alert-error"><#LANG_FILLOUT_REQURED#></div>
 [#endif ERR#]
 <fieldset>
 [#if ID=""#]
-<legend>New Record</legend>
+<legend><#LANG_NEW_RECORD#></legend>
 [#endif ID#]
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
@@ -362,11 +362,11 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary">Submit</button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary">Add</button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
- <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default ">Cancel</a>
+ <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
