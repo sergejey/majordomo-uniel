@@ -12,6 +12,7 @@
 Define('DEF_TYPE_OPTIONS', 'automation=Automation|light=Light controller|dimmer=Dimmer controller'); // options for 'TYPE'
 //
 //
+include_once(dirname(__FILE__) . '/uniel_text.inc.php');
 class uniel extends module {
 /**
 * uniel
@@ -25,6 +26,14 @@ function uniel() {
   $this->title="Uniel RS485";
   $this->module_category="<#LANG_SECTION_DEVICES#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return uniel_text($key, $default);
 }
 /**
 * saveParams
@@ -334,12 +343,12 @@ function usual(&$out) {
    if ($device['CONNECTION_TYPE']==0) {
     $socket = socket_create(AF_INET, SOCK_STREAM, SOL_TCP);
     if ($socket === false) {
-     echo "socket_create() failed: reason: " . socket_strerror(socket_last_error()) . "<br/>\n";
+     echo sprintf($this->t('UNIEL_SOCKET_CREATE_FAIL', 'socket_create() failed: reason: %s'), socket_strerror(socket_last_error())) . "<br/>\n";
      return 0;
     }
     $result = socket_connect($socket, $device['IP'], $device['PORT']);
     if ($result === false) {
-     echo "socket_connect() failed.\nReason: ($result) " . socket_strerror(socket_last_error($socket)) . "\n";
+     echo sprintf($this->t('UNIEL_SOCKET_CONNECT_FAIL', "socket_connect() failed.\nReason: (%s) %s"), $result, socket_strerror(socket_last_error($socket))) . "\n";
      return 0;
     }
     $len=socket_write($socket, $payload, 8);

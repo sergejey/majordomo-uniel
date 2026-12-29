@@ -1,7 +1,7 @@
 
 <!-- Table 'unieldevices' edit -->
 [#if ID=""#]
-<legend>New Record</legend>
+<legend><#LANG_NEW_RECORD#></legend>
 [#endif ID#]
 
 &nbsp;
@@ -19,7 +19,7 @@
  </tr>
  [#begin PROPERTIES#]
  <tr>
-  <td valign="top">[#if TYPE="0"#]Input[#else TYPE#]Output[#endif#] [#NUM#]</td>
+  <td valign="top">[#if TYPE="0"#]<#LANG_UNIEL_INPUT#>[#else TYPE#]<#LANG_UNIEL_OUTPUT#>[#endif#] [#NUM#]</td>
   <td valign="top" align="center">[#CURRENT_VALUE#]</td>
   <td valign="top"><input type="text" value="[#LINKED_OBJECT#]" name="linked_object[#TYPE#][#NUM#]" id="linked_object[#TYPE#][#NUM#]"></td>
   <td valign="top"><input type="text" value="[#LINKED_PROPERTY#]" name="linked_property[#TYPE#][#NUM#]" id="linked_property[#TYPE#][#NUM#]"></td>

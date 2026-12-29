@@ -45,6 +45,9 @@
    $total=count($res);
    for($i=0;$i<$total;$i++) {
     // some action for every record if required
+    if ($res[$i]['TYPE']=='automation') $res[$i]['TYPE']=$this->t('UNIEL_TYPE_AUTOMATION', 'Automation');
+    elseif ($res[$i]['TYPE']=='light') $res[$i]['TYPE']=$this->t('UNIEL_TYPE_LIGHT', 'Light controller');
+    elseif ($res[$i]['TYPE']=='dimmer') $res[$i]['TYPE']=$this->t('UNIEL_TYPE_DIMMER', 'Dimmer controller');
    }
    $out['RESULT']=$res;
   }
